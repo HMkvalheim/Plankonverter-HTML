@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Plankart 5.0",
+  "description": "Konverterer kommunale arealplanar frå SOSI og PDF-føresegner til Plan 5.0 GML/XML med interaktivt 2D- og 3D-plankart.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

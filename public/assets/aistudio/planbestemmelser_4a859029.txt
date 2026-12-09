@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://skjema.geonorge.no/SOSI/produktspesifikasjon/Planbestemmelser/20230701/" xmlns:pb="http://skjema.geonorge.no/SOSI/produktspesifikasjon/Planbestemmelser/20230701/" elementFormDefault="qualified">
+  <!-- Generert av MetaTrans(1.1.0.0) - 04.09.2023 11:39:48-->
+  <xs:element name="AbstraktFellesegenskaper" type="pb:AbstraktFellesegenskaperType" />
+  <xs:complexType name="AbstraktFellesegenskaperListe">
+    <xs:sequence>
+      <xs:element name="abstraktfellesegenskaper" type="pb:AbstraktFellesegenskaperType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AbstraktFellesegenskaperType" abstract="true">
+    <xs:sequence>
+      <xs:element name="identifikasjon" minOccurs="1" maxOccurs="1" type="pb:IdentifikasjonType" />
+      <xs:element name="oppdateringsdato" minOccurs="1" maxOccurs="1" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AbstraktPlanbestemmelse" type="pb:AbstraktPlanbestemmelseType" />
+  <xs:complexType name="AbstraktPlanbestemmelseListe">
+    <xs:sequence>
+      <xs:element name="abstraktplanbestemmelse" type="pb:AbstraktPlanbestemmelseType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AbstraktPlanbestemmelseType" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktFellesegenskaperType">
+        <xs:sequence>
+          <xs:element name="nummerering" minOccurs="1" maxOccurs="1" type="xs:string" />
+          <xs:element name="overskrift" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+          <xs:element name="tekst" minOccurs="0" maxOccurs="1" nillable="true" type="pb:FormatertTekstType" />
+          <xs:element name="sorteringsrekkefoelge" minOccurs="1" maxOccurs="1" type="xs:integer" />
+          <xs:element name="versjonsdato" minOccurs="0" maxOccurs="1" nillable="true" type="xs:date" />
+          <xs:element name="versjonsnummer" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+          <xs:element name="alternativReferanse" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Reguleringsplanbestemmelser" type="pb:ReguleringsplanbestemmelserType" />
+  <xs:complexType name="ReguleringsplanbestemmelserListe">
+    <xs:sequence>
+      <xs:element name="reguleringsplanbestemmelser" type="pb:ReguleringsplanbestemmelserType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ReguleringsplanbestemmelserType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktFellesegenskaperType">
+        <xs:sequence>
+          <xs:element name="nasjonalArealplanId" minOccurs="1" maxOccurs="1" type="pb:NasjonalArealplanIdType" />
+          <xs:element name="plantype" minOccurs="1" maxOccurs="1" type="pb:RpPlantypeType" />
+          <xs:element name="plannavn" minOccurs="1" maxOccurs="1" type="xs:string" />
+          <xs:element name="lovreferanse" minOccurs="1" maxOccurs="1" type="pb:LovreferanseType" />
+          <xs:element name="versjonsdato" minOccurs="0" maxOccurs="1" nillable="true" type="xs:date" />
+          <xs:element name="versjonsnummer" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+          <xs:element name="alternativReferanse" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+          <xs:element name="juridiskDokument" minOccurs="0" maxOccurs="1" nillable="true" type="pb:JuridiskBindendeDokumentListe" />
+          <xs:element name="kravOmDetaljregulering" minOccurs="0" maxOccurs="1" nillable="true" type="pb:KravOmDetaljreguleringListe" />
+          <xs:element name="fellesbestemmelse" minOccurs="0" maxOccurs="1" nillable="true" type="pb:FellesbestemmelseListe" />
+          <xs:element name="rekkefoelgebestemmelse" minOccurs="0" maxOccurs="1" nillable="true" type="pb:BestemmelseOmRekkefoelgeListe" />
+          <xs:element name="planhensikt" minOccurs="0" maxOccurs="1" nillable="true" type="pb:PlanensHensiktType" />
+          <xs:element name="omraadebestemmelse" minOccurs="0" maxOccurs="1" nillable="true" type="pb:BestemmelseTilBestOmraadeListe" />
+          <xs:element name="formaalsbestemmelse" minOccurs="0" maxOccurs="1" nillable="true" type="pb:BestemmelseTilArealformaalListe" />
+          <xs:element name="hensynsbestemmelse" minOccurs="0" maxOccurs="1" nillable="true" type="pb:BestemmelseTilHensynssoneListe" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Identifikasjon" type="pb:IdentifikasjonType" />
+  <xs:complexType name="IdentifikasjonListe">
+    <xs:sequence>
+      <xs:element name="identifikasjon" type="pb:IdentifikasjonType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="IdentifikasjonType">
+    <xs:sequence>
+      <xs:element name="lokalId" minOccurs="1" maxOccurs="1" type="xs:string" />
+      <xs:element name="navnerom" minOccurs="1" maxOccurs="1" type="xs:string" />
+      <xs:element name="versjonId" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanensHensikt" type="pb:PlanensHensiktType" />
+  <xs:complexType name="PlanensHensiktListe">
+    <xs:sequence>
+      <xs:element name="planenshensikt" type="pb:PlanensHensiktType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PlanensHensiktType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Fellesbestemmelse" type="pb:FellesbestemmelseType" />
+  <xs:complexType name="FellesbestemmelseListe">
+    <xs:sequence>
+      <xs:element name="fellesbestemmelse" type="pb:FellesbestemmelseType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FellesbestemmelseType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="KravOmDetaljregulering" type="pb:KravOmDetaljreguleringType" />
+  <xs:complexType name="KravOmDetaljreguleringListe">
+    <xs:sequence>
+      <xs:element name="kravomdetaljregulering" type="pb:KravOmDetaljreguleringType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="KravOmDetaljreguleringType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence>
+          <xs:element name="feltkode" minOccurs="0" maxOccurs="unbounded" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BestemmelseTilArealformaal" type="pb:BestemmelseTilArealformaalType" />
+  <xs:complexType name="BestemmelseTilArealformaalListe">
+    <xs:sequence>
+      <xs:element name="bestemmelsetilarealformaal" type="pb:BestemmelseTilArealformaalType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BestemmelseTilArealformaalType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence>
+          <xs:element name="gjelderHovedformaal" minOccurs="0" maxOccurs="1" nillable="true" type="pb:HovedformaalType" />
+          <xs:element name="fellesForHovedformaal" minOccurs="0" maxOccurs="1" nillable="true" type="xs:boolean" />
+          <xs:element name="feltkode" minOccurs="0" maxOccurs="unbounded" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="JuridiskBindendeDokument" type="pb:JuridiskBindendeDokumentType" />
+  <xs:complexType name="JuridiskBindendeDokumentListe">
+    <xs:sequence>
+      <xs:element name="juridiskbindendedokument" type="pb:JuridiskBindendeDokumentType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="JuridiskBindendeDokumentType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktFellesegenskaperType">
+        <xs:sequence>
+          <xs:element name="tittel" minOccurs="1" maxOccurs="1" type="xs:string" />
+          <xs:element name="dokumentreferanse" minOccurs="1" maxOccurs="1" type="xs:string" />
+          <xs:element name="sammendrag" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+          <xs:element name="rapportnummer" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+          <xs:element name="dokumentetsDato" minOccurs="0" maxOccurs="1" nillable="true" type="xs:date" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BestemmelseTilHensynssone" type="pb:BestemmelseTilHensynssoneType" />
+  <xs:complexType name="BestemmelseTilHensynssoneListe">
+    <xs:sequence>
+      <xs:element name="bestemmelsetilhensynssone" type="pb:BestemmelseTilHensynssoneType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BestemmelseTilHensynssoneType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence>
+          <xs:element name="hensynskategori" minOccurs="0" maxOccurs="1" nillable="true" type="pb:HensynskategoriType" />
+          <xs:element name="feltkode" minOccurs="0" maxOccurs="unbounded" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BestemmelseTilBestOmraade" type="pb:BestemmelseTilBestOmraadeType" />
+  <xs:complexType name="BestemmelseTilBestOmraadeListe">
+    <xs:sequence>
+      <xs:element name="bestemmelsetilbestomraade" type="pb:BestemmelseTilBestOmraadeType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BestemmelseTilBestOmraadeType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence>
+          <xs:element name="feltkode" minOccurs="0" maxOccurs="unbounded" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BestemmelseOmRekkefoelge" type="pb:BestemmelseOmRekkefoelgeType" />
+  <xs:complexType name="BestemmelseOmRekkefoelgeListe">
+    <xs:sequence>
+      <xs:element name="bestemmelseomrekkefoelge" type="pb:BestemmelseOmRekkefoelgeType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BestemmelseOmRekkefoelgeType">
+    <xs:complexContent>
+      <xs:extension base="pb:AbstraktPlanbestemmelseType">
+        <xs:sequence>
+          <xs:element name="rekkefoelgeangivelse" minOccurs="1" maxOccurs="1" type="pb:RekkefoelgeAngivelseType" />
+          <xs:element name="feltkode" minOccurs="0" maxOccurs="unbounded" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RpPlantype" type="pb:RpPlantypeType" />
+  <xs:complexType name="RpPlantypeType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Lovreferanse" type="pb:LovreferanseType" />
+  <xs:complexType name="LovreferanseType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NasjonalArealplanId" type="pb:NasjonalArealplanIdType" />
+  <xs:complexType name="NasjonalArealplanIdListe">
+    <xs:sequence>
+      <xs:element name="nasjonalarealplanid" type="pb:NasjonalArealplanIdType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="NasjonalArealplanIdType">
+    <xs:sequence>
+      <xs:element name="kommunenummer" minOccurs="0" maxOccurs="1" nillable="true" type="pb:KommunenummerType" />
+      <xs:element name="landkode" minOccurs="0" maxOccurs="1" nillable="true" type="pb:LandkodeType" />
+      <xs:element name="planid" minOccurs="1" maxOccurs="1" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Kommunenummer" type="pb:KommunenummerType" />
+  <xs:complexType name="KommunenummerType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="LandkodeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NO" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="LandkodeListe">
+    <xs:sequence>
+      <xs:element name="landkode" type="pb:LandkodeType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FormatertTekst" type="pb:FormatertTekstType" />
+  <xs:complexType name="FormatertTekstListe">
+    <xs:sequence>
+      <xs:element name="formaterttekst" type="pb:FormatertTekstType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FormatertTekstType">
+    <xs:sequence>
+      <xs:element name="tekstInnhold" minOccurs="0" maxOccurs="1" nillable="true" type="xs:string" />
+      <xs:element name="tekstFormat" minOccurs="0" maxOccurs="1" nillable="true" type="pb:TekstFormatType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TekstFormat" type="pb:TekstFormatType" />
+  <xs:complexType name="TekstFormatType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Hovedformaal" type="pb:HovedformaalType" />
+  <xs:complexType name="HovedformaalType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Hensynskategori" type="pb:HensynskategoriType" />
+  <xs:complexType name="HensynskategoriType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RekkefoelgeAngivelse" type="pb:RekkefoelgeAngivelseType" />
+  <xs:complexType name="RekkefoelgeAngivelseType">
+    <xs:sequence>
+      <xs:element name="kode" type="xs:string" minOccurs="1" maxOccurs="1" />
+      <xs:element name="beskrivelse" type="xs:string" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
